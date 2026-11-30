@@ -21,6 +21,10 @@ help_key: billing.overview
 help_keys:
   - billing.payment_method
   - billing.staging_tools
+  - billing.staff_money
+  - billing.staff_operator
+  - billing.staff_switches
+  - billing.staff_readiness
 ---
 
 # Billing
@@ -82,11 +86,16 @@ monthly invoices. Your card details are never stored by callcat.ai. Operators bi
 by bank transfer see "Bank transfer" instead. Users without the admin role see the
 invoices only. The panel appears once billing by card is switched on for your account.
 
+You can also **Remove card** (open invoices are then no longer charged automatically) and
+set the **billing email** that invoice notices go to (up to 50 characters).
+
 ## Invoices
 
 The **Invoices** table lists each invoice with its status. An open invoice shows
 its due date, the reason of the last declined charge and when the next charge
-attempt will run. A paid invoice has a receipt you can download.
+attempt will run. A paid invoice has a receipt you can download. Every invoice has an **invoice PDF**. Admins see **Pay now**
+on an open invoice when a card is saved and the amount is within the card limit; it charges
+the saved card at once.
 
 ## Staging tools
 
@@ -94,7 +103,81 @@ Only on the staging environment, and only for staff. **Create test invoice** add
 an invoice of the amount you enter for the selected operator. **Create test invoice
 due now** does the same and schedules its first charge attempt immediately.
 **Run next attempt now** on an open invoice moves its next charge attempt to now;
-the normal charge rules still apply.
+the normal charge rules still apply. **Run daily step now** runs the daily collections step
+and **Reconcile today** asks the payments service to reconcile today.
+
+## Staff: money actions
+
+Staff only. Every action asks for a note of 10 to 500 characters, which is kept in the audit trail.
+
+### Payments list
+
+Lists payments, filtered to **Needs review**, **Declined** or **All**.
+
+### Mark paid
+
+Records a bank transfer against an open invoice. If the amount is less than the invoice you must
+tick **Write off the shortfall**. If a payment with the same reference, date and amount exists you
+must confirm it is a different payment.
+
+### Write off and void
+
+**Write off** stops collecting an invoice. **Void** cancels an invoice that should not exist.
+
+### Resolve
+
+For a payment whose outcome is unknown: state whether it was paid, give the document number and
+confirm you checked with the payment provider.
+
+### Refund
+
+Refunds all or part of a succeeded payment.
+
+### Payment fees
+
+Fees, tax and document fees per month, by provider and currency. Unknown values show as "unknown".
+
+## Staff: operator controls
+
+### Operator controls
+
+On the Billing page with an operator selected.
+
+### Pay method
+
+Switches the operator between card and bank transfer and sets the billing time zone.
+
+### Payment provider
+
+Shows the provider in use and lets staff choose one of the allowed providers, or **default**.
+
+### Money notes
+
+Records a chargeback (with the provider's fee) or a bank refund made outside the system.
+
+## Staff: switches
+
+### Switches
+
+Each change needs a note and emails the payments alert list.
+
+### Collections paused
+
+When on, no card charges are made.
+
+### Operator billing UI
+
+When off, operators do not see the payment method panel or Pay now.
+
+## Staff: billing readiness
+
+### Billing readiness
+
+Lists every operator with its pay method, card, currency, time zone and billing email.
+
+### Confirm billing
+
+Confirms an operator from a chosen month, or excludes it with a note.
 
 ## Free weeks
 
