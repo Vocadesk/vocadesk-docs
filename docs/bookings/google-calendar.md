@@ -47,7 +47,7 @@ dashboard.
 
 You can resend or cancel the link from the same tab. If the link expires, send a new one.
 
-**Reconnecting.** If the connection breaks, the business gets a fresh link. Connecting the
+**Reconnecting.** If the connection breaks, a fresh link goes only to the address the first link was sent to, with a copy to the admin who sent it. Connecting the
 **same Google account** again restores your agent switches. A **different account** starts
 as new, with every agent switch off.
 
@@ -84,7 +84,9 @@ giving a mobile number to call back on; they can't move or cancel by phone later
 ## Limits
 
 A super-admin sets these per client (see
-[Booking limits](../admin.md#calendar-booking-limits)). Callers can't go over them.
+[Booking limits](../admin.md#calendar-booking-limits)). By default an agent makes 1 new booking per call, 3 per phone number per day and 20 per business per day, and takes up to 10 a day from withheld numbers. Once a limit is reached, the agent books no more and takes a message instead.
+
+Booking confirmation texts go only to numbers in the business's own country.
 
 ## Calls and privacy
 

@@ -115,14 +115,14 @@ owners connect their calendar themselves in the Direct app.
 Caps on how many bookings agents of a client can make. Open **Limits** next to the switch.
 Whole numbers only:
 
-| Limit | Allowed |
-|---|---|
-| New bookings per call | 1 to 5 |
-| Bookings per phone number per day | 1 to 20 |
-| Bookings per business per day | 1 to 200 |
-| Bookings per day from withheld numbers | 0 to 50 |
+| Limit | Allowed | Default |
+|---|---|---|
+| New bookings per call | 1 to 5 | 1 |
+| Bookings per phone number per day | 1 to 20 | 3 |
+| Bookings per business per day | 1 to 200 | 20 |
+| Bookings per day from withheld numbers | 0 to 50 | 10 |
 
-The last one needs a connected calendar. Only values you change are saved.
+The last one needs a connected calendar, and its default applies once the calendar is connected. Only values you change are saved.
 
 ## Restricted features
 
