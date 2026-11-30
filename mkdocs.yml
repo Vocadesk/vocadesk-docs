@@ -115,6 +115,7 @@ nav:
   - Web calls & embeds: embeds.md
   - Appointment bookings:
       - bookings/index.md
+      - Google Calendar bookings: bookings/google-calendar.md
       - Set up Cliniko bookings: bookings/setup.md
       - What happens on a booking call: bookings/calls.md
       - Running bookings day to day: bookings/running.md

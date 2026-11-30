@@ -21,6 +21,9 @@ help_keys:
   - admin.order_taking_enabled
   - admin.decision_tree_enabled
   - admin.bookings_enabled
+  - admin.calendar_bookings_enabled
+  - admin.direct_calendar_bookings_enabled
+  - admin.calendar_booking_limits
 ---
 
 # Administration & roles
@@ -94,6 +97,32 @@ the tab at all (super-admins still do, with a banner, but can't connect or save
 settings). The switch is checked on every booking request, so turning it off stops
 bookings for that operator's agents straight away, even mid-call. Nothing is deleted:
 turn it back on and the connection and settings are as they were.
+
+### Calendar bookings {#calendar-bookings-enabled}
+
+Lets agents of one client book into the client's Google Calendar. Super-admins only. Turn it on
+in the clients table. The client's **Bookings** tab then lets an admin send the client a
+connect link. See [Google Calendar bookings](bookings/google-calendar.md). Turning it off
+stops new bookings straight away, even mid-call. The connection and settings are kept.
+
+### Calendar bookings for Direct businesses {#direct-calendar-bookings-enabled}
+
+The same switch for each CallCat Direct business, in the Direct businesses list. Direct
+owners connect their calendar themselves in the Direct app.
+
+### Booking limits {#calendar-booking-limits}
+
+Caps on how many bookings agents of a client can make. Open **Limits** next to the switch.
+Whole numbers only:
+
+| Limit | Allowed |
+|---|---|
+| New bookings per call | 1 to 5 |
+| Bookings per phone number per day | 1 to 20 |
+| Bookings per business per day | 1 to 200 |
+| Bookings per day from withheld numbers | 0 to 50 |
+
+The last one needs a connected calendar. Only values you change are saved.
 
 ## Restricted features
 
