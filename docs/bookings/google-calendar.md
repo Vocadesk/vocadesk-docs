@@ -51,6 +51,11 @@ You can resend or cancel the link from the same tab. If the link expires, send a
 **same Google account** again restores your agent switches. A **different account** starts
 as new, with every agent switch off.
 
+## Disconnect {#disconnect}
+
+**Disconnect** removes the calendar email and Google access from CallCat. Events already
+booked stay in the business's calendar.
+
 ## Bookable hours {#bookable-hours}
 
 Set the hours the agent may book, per day of the week. Each day can have up to **3 time
@@ -72,8 +77,8 @@ business's calendar. The agent offers no times that day, even if the event is ma
 Birthdays and working-location entries are ignored. Holiday calendars the business has
 subscribed to are **not** counted, so add its own closing days as events.
 
-Each booking event follows the calendar's own default visibility. If the calendar is
-shared, others may see it.
+Each booking event follows the calendar's own default visibility. Anyone the calendar is
+shared with can see the caller's name and number.
 
 ## What goes in the event
 

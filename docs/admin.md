@@ -118,9 +118,9 @@ Whole numbers only:
 | Limit | Allowed | Default |
 |---|---|---|
 | New bookings per call | 1 to 5 | 1 |
-| Bookings per phone number per day | 1 to 20 | 3 |
-| Bookings per business per day | 1 to 200 | 20 |
-| Bookings per day from withheld numbers | 0 to 50 | 10 |
+| New bookings per number per day | 1 to 20 | 3 |
+| New bookings per day for the whole business | 1 to 200 | 20 |
+| New bookings per day from withheld numbers | 0 to 50 | 10 |
 
 The last one needs a connected calendar, and its default applies once the calendar is connected. Only values you change are saved.
 
