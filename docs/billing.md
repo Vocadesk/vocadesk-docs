@@ -18,6 +18,9 @@ keywords:
   - overage
   - currency
 help_key: billing.overview
+help_keys:
+  - billing.payment_method
+  - billing.staging_tools
 ---
 
 # Billing
@@ -69,6 +72,29 @@ The **Billing** tab shows, per period:
 - **billing history** you can drill into month by month.
 
 All amounts are shown in each client's currency.
+
+## Payment method
+
+Operator admins save a card under **Billing > Payment method**. **Save card** (or
+**Replace card**) sends you to our payment partner's page to enter the card, then
+returns you to callcat.ai, which confirms it. The saved card is charged for your
+monthly invoices. Your card details are never stored by callcat.ai. Operators billed
+by bank transfer see "Bank transfer" instead. Users without the admin role see the
+invoices only. The panel appears once billing by card is switched on for your account.
+
+## Invoices
+
+The **Invoices** table lists each invoice with its status. An open invoice shows
+its due date, the reason of the last declined charge and when the next charge
+attempt will run. A paid invoice has a receipt you can download.
+
+## Staging tools
+
+Only on the staging environment, and only for staff. **Create test invoice** adds
+an invoice of the amount you enter for the selected operator. **Create test invoice
+due now** does the same and schedules its first charge attempt immediately.
+**Run next attempt now** on an open invoice moves its next charge attempt to now;
+the normal charge rules still apply.
 
 ## Free weeks
 
