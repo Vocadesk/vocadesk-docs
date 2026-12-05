@@ -1,40 +1,247 @@
 /*
- * callcat.ai brand palette, matching vocafront2/src/index.css:
- *   navy   #09152D  — logo background, used for the header/nav (primary)
- *   orange #FD6F23  — logo mark, used for links/accents
- * Light mode deepens the orange to #C74C0A for AA text contrast on white,
- * same reasoning vocafront2 uses for its light-mode --primary.
+ * Look and feel from the approved CallCat redesign in Figma
+ * ("Approved redesign • Prototype & handoff", EN / docs / * frames).
+ * Tokens copied from the Figma variables:
+ *   ink     #17202d  headings, header text
+ *   body    #45505f  body text
+ *   muted   #65707d  secondary text
+ *   primary #c74700  links, nav, buttons
+ *   cream   #fff8f2  soft surfaces
+ *   line    #e7ddd4  borders
+ *   radius  8 / 12   controls / cards
+ * Type: DM Sans (set in mkdocs.yml); H1 44, H2 34, H3 23, body 17, label 15, caption 13 px.
+ * The design has no dark mode; slate below keeps the same palette on an ink background.
  */
 
+:root {
+  --cc-ink: #17202d;
+  --cc-body: #45505f;
+  --cc-muted: #65707d;
+  --cc-primary: #c74700;
+  --cc-cream: #fff8f2;
+  --cc-line: #e7ddd4;
+}
+
 [data-md-color-scheme="default"] {
-  --md-primary-fg-color: #09152d;
-  --md-primary-fg-color--light: #1c3560;
-  --md-primary-fg-color--dark: #050b18;
+  --md-primary-fg-color: var(--cc-primary);
+  --md-primary-fg-color--light: #e0631c;
+  --md-primary-fg-color--dark: #a33a00;
   --md-primary-bg-color: #ffffff;
   --md-primary-bg-color--light: hsla(0, 0%, 100%, 0.7);
 
-  --md-accent-fg-color: #c74c0a;
-  --md-accent-fg-color--transparent: rgba(199, 76, 10, 0.1);
+  --md-accent-fg-color: var(--cc-primary);
+  --md-accent-fg-color--transparent: rgba(199, 71, 0, 0.1);
   --md-accent-bg-color: #ffffff;
   --md-accent-bg-color--light: hsla(0, 0%, 100%, 0.7);
 
-  /* Material defaults content links to --md-primary-fg-color (navy here, reserved
-     for the header/nav); the app uses orange for links/actions, so point links
-     at accent instead. */
-  --md-typeset-a-color: var(--md-accent-fg-color);
+  --md-default-fg-color: var(--cc-ink);
+  --md-default-fg-color--light: var(--cc-muted);
+  --md-typeset-color: var(--cc-body);
+  --md-typeset-a-color: var(--cc-primary);
+  --md-code-bg-color: var(--cc-cream);
+
+  --md-footer-bg-color: var(--cc-ink);
+  --md-footer-bg-color--dark: #0f161f;
 }
 
 [data-md-color-scheme="slate"] {
-  --md-primary-fg-color: #09152d;
-  --md-primary-fg-color--light: #1c3560;
-  --md-primary-fg-color--dark: #050b18;
+  --md-hue: 215;
+  --md-default-bg-color: var(--cc-ink);
+
+  --md-primary-fg-color: #0f161f;
+  --md-primary-fg-color--light: #2a3545;
+  --md-primary-fg-color--dark: #0a0f16;
   --md-primary-bg-color: #ffffff;
   --md-primary-bg-color--light: hsla(0, 0%, 100%, 0.7);
 
+  /* brighter orange on the dark background for AA contrast */
   --md-accent-fg-color: #fd6f23;
   --md-accent-fg-color--transparent: rgba(253, 111, 35, 0.1);
-  --md-accent-bg-color: #09152d;
-  --md-accent-bg-color--light: rgba(9, 21, 45, 0.7);
+  --md-accent-bg-color: var(--cc-ink);
+  --md-accent-bg-color--light: rgba(23, 32, 45, 0.7);
 
   --md-typeset-a-color: var(--md-accent-fg-color);
+  --md-footer-bg-color: #0f161f;
+  --md-footer-bg-color--dark: #0a0f16;
+  --cc-line: #2f3a4a;
+}
+
+/* ---- Header: white bar with ink text, as in the design ---- */
+[data-md-color-scheme="default"] .md-header {
+  --md-primary-fg-color: #ffffff;
+  --md-primary-bg-color: var(--cc-ink);
+  --md-primary-bg-color--light: var(--cc-muted);
+  box-shadow: 0 1px 0 var(--cc-line);
+}
+
+[data-md-color-scheme="default"] .md-header--shadow {
+  box-shadow: 0 1px 0 var(--cc-line), 0 0.2rem 0.6rem rgba(23, 32, 45, 0.06);
+}
+
+.md-header__topic:first-child {
+  font-weight: 700;
+}
+
+@media screen and (min-width: 60em) {
+  [data-md-color-scheme="default"] .md-search__form {
+    background-color: var(--cc-cream);
+    box-shadow: inset 0 0 0 1px var(--cc-line);
+  }
+
+  [data-md-color-scheme="default"] .md-search__form:hover {
+    background-color: #ffffff;
+  }
+
+  .md-search__form,
+  .md-search__output {
+    border-radius: 0.4rem;
+  }
+}
+
+/* ---- Typography ---- */
+.md-typeset {
+  font-size: 0.85rem; /* 17px */
+  line-height: 1.6;
+}
+
+.md-typeset h1,
+.md-typeset h2,
+.md-typeset h3,
+.md-typeset h4 {
+  color: var(--md-default-fg-color);
+  font-weight: 700;
+  letter-spacing: 0;
+}
+
+.md-typeset h1 {
+  font-size: 2.2rem; /* 44px */
+  line-height: 1.15;
+  margin-bottom: 0.8em;
+}
+
+.md-typeset h2 {
+  font-size: 1.7rem; /* 34px */
+  line-height: 1.2;
+}
+
+.md-typeset h3 {
+  font-size: 1.15rem; /* 23px */
+  line-height: 1.25;
+}
+
+.md-typeset a {
+  font-weight: 500;
+}
+
+.md-typeset small,
+.md-source-file {
+  font-size: 0.65rem; /* 13px caption */
+  color: var(--md-default-fg-color--light);
+}
+
+/* ---- Sidebar navigation: orange 15px medium links ---- */
+.md-nav {
+  font-size: 0.75rem; /* 15px */
+  line-height: 1.45;
+}
+
+.md-nav__item .md-nav__link {
+  margin-top: 0.75em;
+}
+
+.md-sidebar--primary .md-nav__link {
+  color: var(--md-typeset-a-color);
+  font-weight: 500;
+}
+
+.md-sidebar--primary .md-nav__link:hover,
+.md-sidebar--primary .md-nav__link--active {
+  color: var(--md-default-fg-color);
+}
+
+.md-sidebar--primary .md-nav__link--active {
+  font-weight: 700;
+}
+
+/* section titles ("Agents", "Appointment bookings", …) as the design's uppercase label */
+.md-nav--primary .md-nav__item--section > .md-nav__link {
+  text-transform: uppercase;
+  font-weight: 500;
+  color: var(--md-typeset-a-color);
+}
+
+/* ---- Surfaces: cream fills, warm borders, rounded corners ---- */
+.md-typeset pre > code,
+.md-typeset .highlight,
+.md-typeset code {
+  border-radius: 0.4rem; /* 8px */
+}
+
+.md-typeset pre > code {
+  box-shadow: inset 0 0 0 1px var(--cc-line);
+}
+
+.md-typeset .admonition,
+.md-typeset details {
+  border-radius: 0.6rem; /* 12px */
+  border-width: 1px;
+  box-shadow: none;
+  font-size: 0.8rem;
+}
+
+.md-typeset table:not([class]) {
+  border: 1px solid var(--cc-line);
+  border-radius: 0.6rem;
+  font-size: 0.75rem;
+  overflow: hidden;
+}
+
+.md-typeset table:not([class]) th {
+  background-color: var(--cc-cream);
+  color: var(--md-default-fg-color);
+}
+
+[data-md-color-scheme="slate"] .md-typeset table:not([class]) th {
+  background-color: rgba(255, 255, 255, 0.04);
+}
+
+.md-typeset table:not([class]) td {
+  border-top-color: var(--cc-line);
+}
+
+.md-typeset .md-button {
+  border-radius: 0.6rem;
+  font-weight: 500;
+}
+
+.md-typeset .md-tag {
+  border-radius: 0.4rem;
+  background-color: var(--cc-cream);
+  box-shadow: inset 0 0 0 1px var(--cc-line);
+  color: var(--md-default-fg-color--light);
+}
+
+[data-md-color-scheme="slate"] .md-typeset .md-tag {
+  background-color: rgba(255, 255, 255, 0.04);
+}
+
+.md-typeset kbd {
+  border-radius: 0.4rem;
+}
+
+/* ---- Cookie consent dialog ---- */
+.md-consent__form {
+  border-radius: 0.6rem;
+}
+
+.md-consent .md-button {
+  border-radius: 0.6rem;
+}
+
+/* ---- Mobile drawer: cream title bar instead of Material's grey ---- */
+@media screen and (max-width: 76.2344em) {
+  [data-md-color-scheme="default"] .md-nav--primary .md-nav__title {
+    background-color: var(--cc-cream);
+    box-shadow: 0 1px 0 var(--cc-line);
+  }
 }
