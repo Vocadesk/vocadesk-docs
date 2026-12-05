@@ -40,7 +40,7 @@ Add the embed snippet to the website and place a button that references the embe
 Conceptually:
 
 ```html
-<!-- Load the Vocadesk embed script (pin a specific version) -->
+<!-- Load the callcat.ai embed script (pin a specific version) -->
 <script src="https://cdn.vocadesk.com/embed/vX.Y.Z/vocadesk.min.js" defer></script>
 
 <!-- Anywhere you want the call button -->

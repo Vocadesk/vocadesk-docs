@@ -1,9 +1,6 @@
 site_name: callcat.ai Documentation
 site_description: Guides and reference for the callcat.ai AI voice-agent platform.
 site_url: https://docs.callcat.ai/
-repo_url: https://github.com/Vocadesk/vocadesk-docs
-repo_name: Vocadesk/vocadesk-docs
-edit_uri: edit/main/docs/
 copyright: © callcat.ai &nbsp;·&nbsp; <a href="#__consent">Cookie settings</a>
 
 theme:
@@ -11,8 +8,6 @@ theme:
   language: en
   font:
     text: DM Sans
-  icon:
-    repo: fontawesome/brands/github
   features:
     - navigation.instant
     - navigation.instant.progress
@@ -94,9 +89,6 @@ extra:
       - accept
       - reject
       - manage
-  social:
-    - icon: fontawesome/brands/github
-      link: https://github.com/Vocadesk
 
 nav:
   - Home: index.md
