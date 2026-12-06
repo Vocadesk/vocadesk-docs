@@ -100,6 +100,7 @@ nav:
       - agents/index.md
       - Configuring an agent: agents/configuration.md
       - Voices & languages: agents/voices.md
+      - Pronunciation list: agents/pronunciation-lists.md
       - Conversation design: agents/conversation-design.md
       - Call forwarding & transfers: agents/call-forwarding.md
       - Catalog & order taking: agents/catalog-and-orders.md

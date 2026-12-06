@@ -18,6 +18,7 @@ keywords:
 help_key: admin.overview
 help_keys:
   - admin.hebrew_enabled
+  - admin.pronunciation_lists
   - admin.order_taking_enabled
   - admin.decision_tree_enabled
   - admin.bookings_enabled
@@ -94,6 +95,26 @@ the tab at all (super-admins still do, with a banner, but can't connect or save
 settings). The switch is checked on every booking request, so turning it off stops
 bookings for that operator's agents straight away, even mid-call. Nothing is deleted:
 turn it back on and the connection and settings are as they were.
+
+## Pronunciation lists {#pronunciation-lists}
+
+The super-admin dashboard has a **Pronunciation** tab. Its switch **Use pronunciation
+lists on calls** turns the feature on or off for every Hebrew agent on the next
+call. See [Pronunciation list](agents/pronunciation-lists.md) for what clients see.
+
+- **Shared list.** Words every agent should say the same way, with the vowel-marked
+  sound, an "also with prefixes" tick (on by default) and a note. It holds up to
+  500 entries and 90 KB. Each save is logged with who changed what.
+- **Seeding.** Staff add the first entries from reviewed calls. Listen on each row
+  before saving.
+- **Curation rule.** No business-specific names in the shared list. Those belong in
+  that business's own list on the agent.
+- **Before saving a new shared entry with prefixes ticked**, run the collision
+  scan over stored agent turns. If it hits a different word, untick prefixes for
+  that entry.
+- **Rollback.** Switch it off. Calls stop using both lists from the next call, and
+  nothing is deleted.
+- The tab also shows the 30-day cost of client Listen presses.
 
 ## Restricted features
 
