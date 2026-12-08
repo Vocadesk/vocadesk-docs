@@ -29,6 +29,11 @@
     "title": "Administration",
     "url": "https://docs.callcat.ai/admin/"
   },
+  "admin.pronunciation_lists": {
+    "summary": "What admins and super-admins can do — roles, operator approval, plan pricing, impersonation, and restricted features.",
+    "title": "Administration",
+    "url": "https://docs.callcat.ai/admin/"
+  },
   "agents.addon_required": {
     "summary": "Let an agent answer questions about your products and take orders, and what each catalog switch does.",
     "title": "Catalog & order taking",
@@ -93,6 +98,11 @@
     "summary": "What an agent is and the three things you configure — who it is, how it converses, and when it transfers.",
     "title": "Agents",
     "url": "https://docs.callcat.ai/agents/"
+  },
+  "agents.pronunciation_list": {
+    "summary": "Teach a Hebrew agent how to say a word, name or brand by giving it the spelling with vowel marks.",
+    "title": "Pronunciation list",
+    "url": "https://docs.callcat.ai/agents/pronunciation-lists/"
   },
   "agents.runtime_next_question": {
     "summary": "Per-agent super-admin switches that change how the agent collects and speaks back spelled details and the next question.",

@@ -10,6 +10,7 @@
 - [Configuring an agent](https://docs.callcat.ai/agents/configuration/): Set an agent's persona, voice, language, greeting, knowledge base, and intake questions. (tags: agents, configuration, voice, knowledge-base, questions)
 - [Conversation design](https://docs.callcat.ai/agents/conversation-design/): Choose how an agent runs a call — simple intake, Questions & conditions (scenario), or a Decision tree. (tags: agents, conversation-design, scenario, decision-tree, questions, forwarding)
 - [Agents](https://docs.callcat.ai/agents/): What an agent is and the three things you configure — who it is, how it converses, and when it transfers. (tags: agents, getting-started)
+- [Pronunciation list](https://docs.callcat.ai/agents/pronunciation-lists/): Teach a Hebrew agent how to say a word, name or brand by giving it the spelling with vowel marks. (tags: agents, configuration, voice, hebrew)
 - [Testing your agent](https://docs.callcat.ai/agents/testing/): Talk to an agent from your browser before going live — what test calls do, the modes available, and what to check. (tags: agents, testing, calls, getting-started)
 - [Voices & languages](https://docs.callcat.ai/agents/voices/): Choose how your agent sounds, preview voices, and understand language support. (tags: agents, configuration, voice, voices, languages)
 - [How callcat.ai works](https://docs.callcat.ai/architecture/): A developer-level overview of the platform's services and how a call flows through them. (tags: architecture, developers, calls, integrations)
