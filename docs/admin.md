@@ -24,6 +24,7 @@ help_keys:
   - admin.calendar_bookings_enabled
   - admin.direct_calendar_bookings_enabled
   - admin.calendar_booking_limits
+  - admin.calendar_change_proof
 ---
 
 # Administration & roles
@@ -123,6 +124,15 @@ Whole numbers only:
 | New bookings per day from withheld numbers | 0 to 50 | 10 |
 
 The last one needs a connected calendar, and its default applies once the calendar is connected. Only values you change are saved.
+
+### Change from another number {#calendar-change-proof}
+
+Decides whether a caller can change or cancel a calendar booking from a phone number other than the one the booking was made with. Super-admins only. It shows in the clients table and the Direct businesses list once calendar bookings are on, and is **Off** by default.
+
+- **Off**: the caller can only change a booking from the number it was booked with.
+- **Number + name**: the caller gives the number the booking was made from and the name on the booking, and the agent reads both back for confirmation. If they match, the change goes ahead and the confirmation text is sent to the booked number, not to the number the caller is on.
+
+If either detail doesn't match, the agent gives the same answer whichever one was wrong.
 
 ## Restricted features
 
