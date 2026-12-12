@@ -72,8 +72,9 @@ line and collect any extra questions, then connect the caller.
 
 By default a transfer is a one-way hand-off: if the number is busy or nobody picks
 up, the caller cannot be brought back to the agent. The **If nobody answers** card
-(under the forwarding rules, in **Questions & forwarding**, or with a **Forward**
-trigger in **Questions & conditions**) changes that. It is **off by default**, and
+(under the forwarding rules) changes that. It appears only while **Enable call forwarding**
+is on, and it covers the transfer to a forwarding-rule number. A **Forward** action on a
+conditional-instructions trigger does not use it. It is **off by default**, and
 while it is off transfers behave exactly as described above.
 
 With it **on**, the agent stays on the line with the caller while the number rings,
@@ -104,6 +105,12 @@ or on-call number. Leave it off for numbers that are always staffed.
 
 ### Limits
 
+- Extra numbers, text numbers and the alert-call number must be **mobile or landline
+  numbers in the UK or Israel**. Premium-rate, special-rate and foreign numbers are
+  refused when you save.
+- A per-operator daily limit applies to the chain's extra calls, texts and alert calls;
+  once it is reached the chain skips straight to the next step and the call detail shows
+  it as held back.
 - At most 5 urgent alerts (email, text and alert call together) per agent per hour;
   further ones in that hour are held back and shown as such on the call.
 - Phone calls only. Web and embed calls keep the one-way transfer.
@@ -164,7 +171,3 @@ Place a [test call](index.md#creating-an-agent) and trigger your condition out l
 You should hear the agent's connecting line, after which the transfer is signalled.
 Test calls won't dial a real phone, so this confirms the *decision*, not the dialing.
 
-To see an escalation chain run end to end on the **staging** system, which uses simulated
-calls and texts instead of real ones, list extra numbers whose **last digit** decides the
-outcome: `2` answers and accepts, `3` answers and declines, `1` is busy, `4` fails, any
-other digit rings with no answer. The call detail page then lists each step.
