@@ -14,7 +14,12 @@ keywords:
   - forwarding rules
   - forward trigger
   - escalation
+  - if nobody answers
+  - urgent alert
+  - no answer
 help_key: agents.call_forwarding
+help_keys:
+  - agents.escalation
 ---
 
 # Call forwarding & transfers
@@ -63,6 +68,68 @@ line and collect any extra questions, then connect the caller.
     afterwards. The moment a forward condition applies, the agent connects the caller
     — it won't keep asking the remaining questions first.
 
+## If nobody answers (escalation) {#escalation}
+
+By default a transfer is a one-way hand-off: if the number is busy or nobody picks
+up, the caller cannot be brought back to the agent. The **If nobody answers** card
+(under the forwarding rules, in **Questions & forwarding**, or with a **Forward**
+trigger in **Questions & conditions**) changes that. It is **off by default**, and
+while it is off transfers behave exactly as described above.
+
+With it **on**, the agent stays on the line with the caller while the number rings,
+and you choose what happens if nobody accepts. The steps run in this order:
+
+1. **Other numbers.** The forwarding number rings first, then up to two extra
+   numbers you list, one after another. A person must **press 1** to accept (so
+   voicemail and call diverts do not count as an answer). The agent tells the caller
+   it is trying another number between attempts.
+2. **Urgent email and text.** If no number accepts, an email to up to 5 addresses and a
+   text to up to 3 numbers go out straight away. They carry only what was captured:
+   the caller's number from the network, plus any name or reason the caller gave, each
+   tagged **(unverified)** unless the caller confirmed it. The normal call summary
+   email still follows when the call ends.
+3. **Alert call** {#alert-call}. Optionally the system phones one number and reads a
+   short spoken summary; press 1 to acknowledge.
+4. **The agent takes a message.** Always the last step and never switched off. The
+   caller is told the person could not be reached, that the team has been alerted, and
+   is asked for their details.
+
+If the caller hangs up while numbers are ringing, the email, text and alert call still
+go out (with the caller's number only).
+
+### When to use it
+
+Use it for lines where a missed hand-off costs you, such as an emergency maintenance
+or on-call number. Leave it off for numbers that are always staffed.
+
+### Limits
+
+- At most 5 urgent alerts (email, text and alert call together) per agent per hour;
+  further ones in that hour are held back and shown as such on the call.
+- Phone calls only. Web and embed calls keep the one-way transfer.
+- Agents built as a decision tree, and CallCat Direct agents, are not affected.
+
+### What it costs
+
+Each step is measured and added to the call's cost, which super-admins see in the
+call's cost breakdown:
+
+| Step | Charged as |
+| --- | --- |
+| Extra number ringing and talking | Outbound phone minutes, every started minute |
+| Urgent text | Per text segment sent |
+| Urgent email | Per email sent |
+| Alert call | Outbound phone minutes, every started minute |
+
+The rates are set by CallCat (super-admin setting) and depend on the destination
+country. The agent taking a message costs nothing extra.
+
+### Who sees it
+
+Operators and client users who can edit the agent see and change the card. The call
+detail page shows a timeline of what the chain did on that call (masked numbers,
+outcome, time). Super-admins also see the cost of each step.
+
 ## How a transfer behaves
 
 When the agent decides to transfer:
@@ -96,3 +163,8 @@ person, and continues collecting information.
 Place a [test call](index.md#creating-an-agent) and trigger your condition out loud.
 You should hear the agent's connecting line, after which the transfer is signalled.
 Test calls won't dial a real phone, so this confirms the *decision*, not the dialing.
+
+To see an escalation chain run end to end on the **staging** system, which uses simulated
+calls and texts instead of real ones, list extra numbers whose **last digit** decides the
+outcome: `2` answers and accepts, `3` answers and declines, `1` is busy, `4` fails, any
+other digit rings with no answer. The call detail page then lists each step.
