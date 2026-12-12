@@ -49,7 +49,7 @@ address itself is the CallCat app address.
 
 ## Approve edits first {#approval}
 
-The switch **Approve client edits first** is off by default.
+The switch **Approve client edits first** is on by default, so a new client's edits wait for you. Turn it off for clients you trust to update their own text.
 
 - **Off:** a saved edit is used by the agent from the next call.
 - **On:** the edit waits in the **Waiting for approval** list. You see the text before
