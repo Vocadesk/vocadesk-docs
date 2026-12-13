@@ -22,6 +22,11 @@ help_keys:
   - admin.order_taking_enabled
   - admin.decision_tree_enabled
   - admin.bookings_enabled
+  - admin.reminders_kill_switch
+  - admin.reminders_operator
+  - admin.reminder_limits
+  - admin.reminder_max_live
+  - admin.reminder_pricing
 ---
 
 # Administration & roles
@@ -95,6 +100,48 @@ the tab at all (super-admins still do, with a banner, but can't connect or save
 settings). The switch is checked on every booking request, so turning it off stops
 bookings for that operator's agents straight away, even mid-call. Nothing is deleted:
 turn it back on and the connection and settings are as they were.
+
+## Appointment reminders {#reminders}
+
+Reminders are outgoing phone calls that confirm or cancel an appointment (see
+[Appointment reminders](reminders/index.md)). Everything in this section is for
+super-admins only. Four layers must all be on before a call is placed: the platform
+switch, the operator switch, the client's switch and the agent's switch.
+
+### Platform switch {#reminders-kill-switch}
+
+One switch for the whole platform. Off means no reminder call is placed anywhere,
+whatever the other settings say. It is checked before every call. It is off until you
+turn it on. Use it as the emergency stop.
+
+### Operator switch {#reminders-operator}
+
+Shows the reminder settings on the **Bookings** tab of every client of that operator.
+Off by default. Turning it off stops that operator's reminder calls and hides the
+settings. Nothing is deleted.
+
+### Call limits {#reminder-limits}
+
+Settings that cap how many calls can happen. The daily call cap per clinic starts at
+200 and an admin can lower it for a client, up to the limit you set here. A clinic's
+dialling also stops for the day if too many calls end without anyone to talk to.
+Patients who are abandoned this way get an information message and are not called again
+for 72 hours.
+
+### Live calls at once {#reminder-max-live}
+
+The most reminder calls that may be live at the same moment, across all clinics. It
+starts at 4. Keep it below the number of call slots left over after normal incoming
+calls, so reminders never crowd out callers. If the limit is reached, a call waits and
+is tried again at the next opportunity.
+
+### Reminder prices {#reminder-pricing}
+
+Set the prices clinics pay for reminders: a monthly fee per active reminder agent, a
+price per **answered** reminder, a lower price per **unanswered** one, and optionally the
+first unanswered call free. Prices are in the operator's currency. Reminders are billed
+separately and do not use included plan minutes. Billing is handled outside the
+dashboard, so there is no card or payment screen here.
 
 ## Pronunciation lists {#pronunciation-lists}
 
