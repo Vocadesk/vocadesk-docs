@@ -96,6 +96,7 @@ nav:
   - Accounts & onboarding: accounts.md
   - Core concepts: concepts.md
   - Clients: clients.md
+  - Client edits: client-edits.md
   - Agents:
       - agents/index.md
       - Configuring an agent: agents/configuration.md
