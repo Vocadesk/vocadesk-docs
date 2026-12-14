@@ -29,9 +29,12 @@ help_keys:
   - reminders.record_calls
   - reminders.say_appointment_type
   - reminders.remind_email_only
+  - reminders.spoken_name
+  - reminders.sensitive_specialty
+  - reminders.neutral_agent
 ---
 
-# Appointment reminders (phone calls)
+# Appointment reminders (phone calls) {#overview}
 
 With **reminders**, an agent phones a patient before their appointment in
 [Cliniko](https://www.cliniko.com). The agent says who is calling, checks it is the
@@ -95,6 +98,39 @@ normal rate to stop the calls.
 If your clinic uses a neutral spoken name (see the [checklist](setup.md#neutral-name)),
 use a separate agent and number just for reminders. That agent greets callers with the
 neutral name until they are checked.
+
+## Name the agent says {#spoken-name}
+
+The agent opens every call with "an automated call from" and this name. It is said
+first, before the patient is checked, so whoever picks up hears it, even if they are not
+the patient. Leave it empty to use your clinic name.
+
+The name can use letters, numbers, spaces and `& ' . , -`, up to 60 characters. If your
+clinic name reveals a sensitive specialty, set a neutral trading name here instead (see
+[sensitive specialty](#sensitive-specialty)). The opening line is recorded in the reminder
+agent's voice after you save, so the first words are played without a delay.
+
+## Sensitive specialty {#sensitive-specialty}
+
+Choose **sexual health**, **mental health** or **fertility** if your clinic works in one
+of these. Anyone who answers a reminder call, or a patient's call back, must not be able
+to tell what kind of clinic is calling.
+
+When one is chosen, the panel needs three things before reminder calls can run:
+
+- a **neutral name** in the name field that is not, and does not contain, your clinic
+  name;
+- a separate [reminder agent](#neutral-agent) with its own phone number;
+- that agent's own greeting must use the neutral name too.
+
+The panel lists whatever is still missing. Leave it as **None** for an ordinary clinic.
+
+## Separate reminder agent {#neutral-agent}
+
+Shown when a sensitive specialty is chosen. Pick an agent made only for reminders. It
+must have reminders switched on, and a phone number. Its greeting uses the neutral name,
+so a patient who calls the number back reaches an agent that does not name your clinic.
+Ask us for a number if you do not have one.
 
 ## What the agent may offer {#allow-actions}
 
