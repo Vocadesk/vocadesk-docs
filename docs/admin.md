@@ -139,9 +139,15 @@ is tried again at the next opportunity.
 
 Set the prices clinics pay for reminders: a monthly fee per active reminder agent, a
 price per **answered** reminder, a lower price per **unanswered** one, and optionally the
-first unanswered call free. Prices are in the operator's currency. Reminders are billed
-separately and do not use included plan minutes. Billing is handled outside the
-dashboard, so there is no card or payment screen here.
+first unanswered call free. Reminders are billed separately and do not use included plan
+minutes.
+
+At month end each clinic's invoice gets one line for answered reminders, one for
+unanswered attempts and one for the monthly fee (per active reminder agent). The invoice
+is in the operator's currency, so set the reminder prices in that same currency: a
+price in another currency is left off the invoice. Attempts that never connect because
+of a CallCat fault, and attempts with no outcome, are never charged. Billing is handled
+outside the dashboard, so there is no card or payment screen here.
 
 ## Pronunciation lists {#pronunciation-lists}
 
