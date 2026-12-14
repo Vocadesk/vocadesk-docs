@@ -115,6 +115,10 @@ nav:
       - What happens on a booking call: bookings/calls.md
       - Running bookings day to day: bookings/running.md
       - Bookings troubleshooting: bookings/troubleshooting.md
+  - Appointment reminders:
+      - reminders/index.md
+      - Set up reminders: reminders/setup.md
+      - Privacy notice wording: reminders/privacy-notice.md
   - Calls: calls.md
   - Billing: billing.md
   - Settings: settings.md
