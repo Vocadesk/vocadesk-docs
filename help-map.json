@@ -34,6 +34,31 @@
     "title": "Administration",
     "url": "https://docs.callcat.ai/admin/"
   },
+  "admin.reminder_limits": {
+    "summary": "What admins and super-admins can do — roles, operator approval, plan pricing, impersonation, and restricted features.",
+    "title": "Administration",
+    "url": "https://docs.callcat.ai/admin/"
+  },
+  "admin.reminder_max_live": {
+    "summary": "What admins and super-admins can do — roles, operator approval, plan pricing, impersonation, and restricted features.",
+    "title": "Administration",
+    "url": "https://docs.callcat.ai/admin/"
+  },
+  "admin.reminder_pricing": {
+    "summary": "What admins and super-admins can do — roles, operator approval, plan pricing, impersonation, and restricted features.",
+    "title": "Administration",
+    "url": "https://docs.callcat.ai/admin/"
+  },
+  "admin.reminders_kill_switch": {
+    "summary": "What admins and super-admins can do — roles, operator approval, plan pricing, impersonation, and restricted features.",
+    "title": "Administration",
+    "url": "https://docs.callcat.ai/admin/"
+  },
+  "admin.reminders_operator": {
+    "summary": "What admins and super-admins can do — roles, operator approval, plan pricing, impersonation, and restricted features.",
+    "title": "Administration",
+    "url": "https://docs.callcat.ai/admin/"
+  },
   "agents.addon_required": {
     "summary": "Let an agent answer questions about your products and take orders, and what each catalog switch does.",
     "title": "Catalog & order taking",
@@ -79,6 +104,11 @@
     "title": "Advanced agent switches",
     "url": "https://docs.callcat.ai/agents/advanced-switches/"
   },
+  "agents.escalation": {
+    "summary": "Set the conditions under which an agent hands a call to a human, and understand exactly how the transfer behaves.",
+    "title": "Call forwarding & transfers",
+    "url": "https://docs.callcat.ai/agents/call-forwarding/"
+  },
   "agents.hebrew_text_fix": {
     "summary": "Set an agent's persona, voice, language, greeting, knowledge base, and intake questions.",
     "title": "Configuring an agent",
@@ -98,6 +128,11 @@
     "summary": "What an agent is and the three things you configure — who it is, how it converses, and when it transfers.",
     "title": "Agents",
     "url": "https://docs.callcat.ai/agents/"
+  },
+  "agents.postcode_lookup": {
+    "summary": "Per-agent super-admin switches that change how the agent collects and speaks back spelled details and the next question.",
+    "title": "Advanced agent switches",
+    "url": "https://docs.callcat.ai/agents/advanced-switches/"
   },
   "agents.pronunciation_list": {
     "summary": "Teach a Hebrew agent how to say a word, name or brand by giving it the spelling with vowel marks.",
@@ -209,6 +244,11 @@
     "title": "Calls",
     "url": "https://docs.callcat.ai/calls/"
   },
+  "clients.client_edits": {
+    "summary": "Give a client a private link to a page branded with your name and logo, where they edit what their agent knows, with an optional approval step and a change log.",
+    "title": "Client edits",
+    "url": "https://docs.callcat.ai/client-edits/"
+  },
   "clients.overview": {
     "summary": "Create and manage the end-customers whose calls your agents handle.",
     "title": "Clients",
@@ -243,6 +283,81 @@
     "summary": "Attach a phone number to an agent so inbound calls are answered automatically.",
     "title": "Phone numbers",
     "url": "https://docs.callcat.ai/phone-numbers/"
+  },
+  "reminders.agent": {
+    "summary": "Let an agent phone patients before their Cliniko appointment to confirm or cancel it, and choose who is called, how they are checked and what is said.",
+    "title": "Appointment reminders (phone calls)",
+    "url": "https://docs.callcat.ai/reminders/"
+  },
+  "reminders.allow_actions": {
+    "summary": "Let an agent phone patients before their Cliniko appointment to confirm or cancel it, and choose who is called, how they are checked and what is said.",
+    "title": "Appointment reminders (phone calls)",
+    "url": "https://docs.callcat.ai/reminders/"
+  },
+  "reminders.attestation": {
+    "summary": "Wording a clinic can paste into its privacy notice to tell patients about automated reminder calls, and how patients can stop them.",
+    "title": "Privacy notice wording",
+    "url": "https://docs.callcat.ai/reminders/privacy-notice/"
+  },
+  "reminders.dry_run": {
+    "summary": "Let an agent phone patients before their Cliniko appointment to confirm or cancel it, and choose who is called, how they are checked and what is said.",
+    "title": "Appointment reminders (phone calls)",
+    "url": "https://docs.callcat.ai/reminders/"
+  },
+  "reminders.neutral_agent": {
+    "summary": "Let an agent phone patients before their Cliniko appointment to confirm or cancel it, and choose who is called, how they are checked and what is said.",
+    "title": "Appointment reminders (phone calls)",
+    "url": "https://docs.callcat.ai/reminders/"
+  },
+  "reminders.overlap_policy": {
+    "summary": "Let an agent phone patients before their Cliniko appointment to confirm or cancel it, and choose who is called, how they are checked and what is said.",
+    "title": "Appointment reminders (phone calls)",
+    "url": "https://docs.callcat.ai/reminders/"
+  },
+  "reminders.overview": {
+    "summary": "Let an agent phone patients before their Cliniko appointment to confirm or cancel it, and choose who is called, how they are checked and what is said.",
+    "title": "Appointment reminders (phone calls)",
+    "url": "https://docs.callcat.ai/reminders/"
+  },
+  "reminders.record_calls": {
+    "summary": "Let an agent phone patients before their Cliniko appointment to confirm or cancel it, and choose who is called, how they are checked and what is said.",
+    "title": "Appointment reminders (phone calls)",
+    "url": "https://docs.callcat.ai/reminders/"
+  },
+  "reminders.remind_email_only": {
+    "summary": "Let an agent phone patients before their Cliniko appointment to confirm or cancel it, and choose who is called, how they are checked and what is said.",
+    "title": "Appointment reminders (phone calls)",
+    "url": "https://docs.callcat.ai/reminders/"
+  },
+  "reminders.retry_after_voicemail": {
+    "summary": "Let an agent phone patients before their Cliniko appointment to confirm or cancel it, and choose who is called, how they are checked and what is said.",
+    "title": "Appointment reminders (phone calls)",
+    "url": "https://docs.callcat.ai/reminders/"
+  },
+  "reminders.say_appointment_type": {
+    "summary": "Let an agent phone patients before their Cliniko appointment to confirm or cancel it, and choose who is called, how they are checked and what is said.",
+    "title": "Appointment reminders (phone calls)",
+    "url": "https://docs.callcat.ai/reminders/"
+  },
+  "reminders.sensitive_specialty": {
+    "summary": "Let an agent phone patients before their Cliniko appointment to confirm or cancel it, and choose who is called, how they are checked and what is said.",
+    "title": "Appointment reminders (phone calls)",
+    "url": "https://docs.callcat.ai/reminders/"
+  },
+  "reminders.spoken_name": {
+    "summary": "Let an agent phone patients before their Cliniko appointment to confirm or cancel it, and choose who is called, how they are checked and what is said.",
+    "title": "Appointment reminders (phone calls)",
+    "url": "https://docs.callcat.ai/reminders/"
+  },
+  "reminders.verify": {
+    "summary": "Let an agent phone patients before their Cliniko appointment to confirm or cancel it, and choose who is called, how they are checked and what is said.",
+    "title": "Appointment reminders (phone calls)",
+    "url": "https://docs.callcat.ai/reminders/"
+  },
+  "reminders.voicemail_mode": {
+    "summary": "Let an agent phone patients before their Cliniko appointment to confirm or cancel it, and choose who is called, how they are checked and what is said.",
+    "title": "Appointment reminders (phone calls)",
+    "url": "https://docs.callcat.ai/reminders/"
   },
   "settings.overview": {
     "summary": "Operator-wide options — your business profile, team members, and call-summary emails.",
