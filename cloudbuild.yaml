@@ -39,7 +39,11 @@ steps:
         fi
         find "$$DIR" -mindepth 1 -maxdepth 1 ! -name .git -exec rm -rf {} +
         cp -a site/. "$$DIR"/
-        echo "docs.vocadesk.com" > "$$DIR/CNAME"
+        # Dec 15, 2026: Removed `echo "docs.vocadesk.com" > "$$DIR/CNAME"` because
+        # docs.vocadesk.com DNS was removed from GoDaddy, and a dead CNAME on gh-pages
+        # makes GitHub Pages 301-redirect vocadesk.github.io/vocadesk-docs to the dead
+        # domain, breaking the docs.callcat.ai Cloudflare Worker proxy.
+        rm -f "$$DIR/CNAME"
         touch "$$DIR/.nojekyll"
         cd "$$DIR"
         git config user.name "Cloud Build"

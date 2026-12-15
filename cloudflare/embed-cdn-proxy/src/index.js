@@ -1,16 +1,47 @@
 export default {
   async fetch(request) {
+    const incomingUrl = new URL(request.url);
     const url = new URL(request.url);
     url.protocol = "https:";
-    url.hostname = "cdn.vocadesk.com";
+    // Dec 15, 2026: cdn.vocadesk.com DNS was removed from GoDaddy, causing
+    // Cloudflare Error 1016 (HTTP 530 Origin DNS error) when proxying via
+    // cdn.vocadesk.com. Fetch directly from the GitHub Pages origin
+    // (vocadesk.github.io/embed-sdk/...) instead so embed-cdn.callcat.ai
+    // works independently of vocadesk.com DNS.
+    url.hostname = "vocadesk.github.io";
+    url.pathname = "/embed-sdk" + incomingUrl.pathname;
 
     const originRequest = new Request(url, request);
-    originRequest.headers.set("Host", "cdn.vocadesk.com");
+    originRequest.headers.set("Host", "vocadesk.github.io");
 
     // cacheTtl: 0 - never let Cloudflare's edge cache a response from here.
     // GitHub Pages has its own propagation delay after a release publishes;
     // without this, a 404 hit during that window gets cached for hours,
     // blocking every customer loading a brand-new versioned bundle.
-    return fetch(originRequest, { cf: { cacheTtl: 0, cacheEverything: false } });
+    const response = await fetch(originRequest, {
+      redirect: "manual",
+      cf: { cacheTtl: 0, cacheEverything: false },
+    });
+
+    // Rewrite any GitHub Pages /embed-sdk/... redirect Location back to the
+    // public embed-cdn.callcat.ai root path.
+    const location = response.headers.get("Location");
+    if (location) {
+      const headers = new Headers(response.headers);
+      headers.set(
+        "Location",
+        location.replace(
+          /^https?:\/\/vocadesk\.github\.io\/embed-sdk(\/|$)/i,
+          `${incomingUrl.origin}/`,
+        ),
+      );
+      return new Response(response.body, {
+        status: response.status,
+        statusText: response.statusText,
+        headers,
+      });
+    }
+
+    return response;
   },
 };
